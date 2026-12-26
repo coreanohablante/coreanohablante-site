@@ -300,7 +300,7 @@ footer.site button{background:none;border:0;color:var(--muted);font-weight:700;p
 <!-- ============ LIST ============ -->
 <section class="view" id="view-list">
   <div class="page-title"><h1>표현 목록</h1>
-    <p>인스타그램에 올라간 캐러셀 컷툰 15개와 릴스 5개를 모았어요. 레벨별로 골라 보고, 카드에서 인스타 원본으로 바로 갈 수 있어요. <span lang="es">Elige tu nivel: carruseles y reels de @coreanohablante, con enlace al original.</span></p></div>
+    <p>인스타그램에 올라간 캐러셀 컷툰 17개와 릴스 5개를 모았어요. 레벨별로 골라 보고, 카드에서 인스타 원본으로 바로 갈 수 있어요. <span lang="es">Elige tu nivel: carruseles y reels de @coreanohablante, con enlace al original.</span></p></div>
   <div class="filters" id="level-filters" role="group" aria-label="레벨 필터">
     <button data-level="all" class="on">전체</button><button data-level="A1">A1</button><button data-level="A2">A2</button>
     <button data-level="B1">B1</button><button data-level="B2">B2</button><button data-level="C1">C1</button><button data-level="C2">C2</button>
@@ -690,7 +690,7 @@ var TEXT={
 "색칠하면서 외우는 360단어":["360 palabras coloreando","360 words you learn by coloring"],
 "저자 Coreano Hablante의 Cozy Korea 시리즈 총 6권이에요. 전 권 8.5×8.5in, 30장면, 한국어·스페인어·영어 360단어, 72쪽 구성이에요. 샘플 페이지를 여기서 먼저 색칠해볼 수 있어요.":["La serie Cozy Korea de Coreano Hablante tiene 6 libros. Todos miden 8.5×8.5 in, con 30 escenas, 360 palabras en coreano, español e inglés y 72 páginas. Puedes colorear una página de muestra aquí mismo.","The Cozy Korea series by Coreano Hablante has 6 books in all. Every volume is 8.5×8.5 in with 30 scenes, 360 words in Korean, Spanish, and English, and 72 pages. Try coloring a sample page right here."],
 "시리즈 6권 구경하기":["Ver los 6 libros","Browse all 6 volumes"],
-"인스타그램에 올라간 캐러셀 컷툰 15개와 릴스 5개를 모았어요. 레벨별로 골라 보고, 카드에서 인스타 원본으로 바로 갈 수 있어요.":["Aquí están los 15 carruseles y 5 reels publicados en Instagram. Elige por nivel y salta al original desde cada tarjeta.","All 15 carousel cuttoons and 5 reels from Instagram, in one place. Filter by level and jump straight to the original from each card."],
+"인스타그램에 올라간 캐러셀 컷툰 17개와 릴스 5개를 모았어요. 레벨별로 골라 보고, 카드에서 인스타 원본으로 바로 갈 수 있어요.":["Aquí están los 17 carruseles y 5 reels publicados en Instagram. Elige por nivel y salta al original desde cada tarjeta.","All 17 carousel cuttoons and 5 reels from Instagram, in one place. Filter by level and jump straight to the original from each card."],
 "Elige tu nivel: carruseles y reels de @coreanohablante, con enlace al original.":["",""],
 "레벨 필터":["Filtro por nivel","Level filter"],"전체":["Todo","All"],
 "형식 필터":["Filtro por formato","Format filter"],"전체 형식":["Todos los formatos","All formats"],
@@ -808,6 +808,8 @@ function trAttr(s){
 /* Card/detail explanations per expression: [descEs, descEn, whenEs, whenEn].
    Same order as EXPRESSIONS. */
 var EXPR_I18N=[
+["Especial de datos curiosos de fin de semana #1. Comparamos Corea, España y Perú: la antigua edad coreana (¡2 años al día siguiente de nacer el 31 de diciembre!), las doce uvas de Nochevieja y las más de 3.000 variedades de papa. 몇 년생이에요? · las doce uvas · papa.","Weekend fun-facts special #1. Comparing Korea, Spain, and Peru: the old Korean age system (2 years old the day after a December 31 birth!), Spain's twelve grapes on Nochevieja, and Peru's 3,000+ potato varieties. 몇 년생이에요? · las doce uvas · papa.","Para comparar la cultura de Corea, España y Latinoamérica con datos curiosos de fin de semana.","For comparing Korean, Spanish, and Latin American culture through weekend fun facts."],
+["Especial de fin de año. 한 해 수고했어요 = Gracias por este año, 새해 복 많이 받으세요 = ¡Feliz Año Nuevo!, 내년에도 잘 부탁해요 = ¡Seguimos el año que viene!","Year-end greetings special. 한 해 수고했어요 = Gracias por este año, 새해 복 많이 받으세요 = ¡Feliz Año Nuevo!, 내년에도 잘 부탁해요 = ¡Seguimos el año que viene!","Para dar las gracias al cerrar el año y desear un feliz año nuevo.","For thanking someone as the year ends and wishing them a happy new year."],
 ["Para sacar un tema relacionado aprovechando que salió la conversación. No es solo cambiar de tema: es aprovechar la ocasión.","For bringing up something related by seizing the moment a topic comes up. It's not just changing the subject — it's seizing the opportunity.","Se usa cuando, aprovechando que un tema salió, quieres mencionar algo relacionado.","Used when a topic comes up and you seize the chance to mention something related."],
 ["Para empatizar cuando alguien te cuenta algo duro: «a mí me pasa igual».","For empathizing when someone tells you something tough: “same here.”","Se usa con un suspiro al final de un día agotador, para empatizar.","Used with a sigh at the end of an exhausting day, to empathize."],
 ["Para exagerar el hambre. Es el ejemplo típico del patrón -아/어 죽겠다.","For exaggerating hunger. The classic example of the -아/어 죽겠다 pattern.","Exageración para cuando te saltaste el almuerzo y esperas la cena con el estómago sonando.","An exaggeration for when you skipped lunch and your stomach is growling while you wait for dinner."],
@@ -883,6 +885,9 @@ document.querySelectorAll("[data-lang]").forEach(function(b){
  b.addEventListener("click",function(){applyLang(b.getAttribute("data-lang"),true)});
 });
 var EXPRESSIONS=[
+ /* 특집 캐러셀 2개 (2026-12-26, 최신). 펀팩트는 프로필로, 연말 인사는 게시물로 연결. */
+ {ko:"알고 계셨나요? #1",rom:"¿Sabías que? [사비아스 케]",es:"¿Sabías que? #1",level:"특집",type:"carousel",ep:"펀팩트 #1",url:"https://www.instagram.com/coreanohablante",desc:"주말 펀팩트 특집 #1. 12월 31일에 태어나면 다음 날 두 살이 됐던 한국 나이, 종소리 12번에 포도 12알 먹는 스페인, 감자 3,000종 넘는 페루를 비교해요. 몇 년생이에요? · las doce uvas · papa.",when:"한국·스페인·남미 문화를 비교하며 주말 펀팩트를 나눌 때 봐요."},
+ {ko:"한 해 수고했어요",rom:"han hae sugohaesseoyo",es:"Gracias por este año",level:"특집",type:"carousel",ep:"연말 인사",url:"https://www.instagram.com/p/DhZq282EyEv/",desc:"연말 인사 특집. 한 해 수고했어요 = Gracias por este año, 새해 복 많이 받으세요 = ¡Feliz Año Nuevo!, 내년에도 잘 부탁해요 = ¡Seguimos el año que viene!",when:"한 해를 마무리하며 감사 인사를 건네고 새해 복을 빌 때 써요."},
  /* 릴스 5개 (최신순) */
  {ko:"말 나온 김에",rom:"mal naon gime",es:"Ya que sale el tema",level:"C1",type:"reel",url:"https://www.instagram.com/reel/DhZFBn_vrcp/",desc:"얘기가 나온 김에 관련된 말을 꺼낼 때. 단순한 화제 전환이 아니라 기회를 타는 느낌이에요.",when:"어떤 얘기가 나온 그 기회를 타서 관련된 말을 꺼낼 때 써요."},
  {ko:"말도 마",rom:"maldo ma",es:"Ni me lo digas",level:"B2",type:"reel",url:"https://www.instagram.com/reel/DhY_dWZpIq8/",desc:"힘든 얘기를 들었을 때 “나도 마찬가지야” 하고 공감하는 말이에요.",when:"지친 하루 끝에 한숨 쉬며 공감할 때 쓰는 표현이에요."},
