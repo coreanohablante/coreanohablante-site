@@ -360,8 +360,11 @@ nav.main button{padding:6px 7px;font-size:.93rem}
 .article code{background:var(--surface2);border-radius:3px;padding:1px 6px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.92em}
 .article .ex-box{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:16px 0}
 .article .ex-box p{margin:6px 0}
-.article .resumen{background:var(--mint-soft);border-radius:6px;padding:18px 22px;margin:28px 0}
-.article .resumen h2{border-top:0;padding-top:0;margin-top:0;font-size:1.2rem}
+.post-lang{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.post-lang button{border:0;background:none;padding:7px 16px;min-height:38px;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.85rem;color:var(--muted)}
+.post-lang button:hover{color:var(--ink)}
+.post-lang button.on{background:var(--ink);color:var(--bg)}
+.post-lang button:focus-visible{outline:3px solid var(--tang);outline-offset:-3px}
 @media(max-width:720px){.ex-item,.note-grid{grid-template-columns:1fr}}
 /* free resource hub */
 .free-hub{margin-top:28px}
@@ -547,7 +550,7 @@ nav.main button{padding:6px 7px;font-size:.93rem}
 <!-- ============ BLOG ============ -->
 <section class="view" id="view-blog">
   <div class="page-title"><h1>블로그</h1>
-    <p>표현 카드에 다 담지 못한 문법과 문화 이야기를 길게 풀어요. 한국어 설명 뒤에는 스페인어 요약(Resumen en español)이 붙어 있어요. <span lang="es">Gramática y cultura, con calma: cada artículo lleva un resumen en español al final.</span></p></div>
+    <p>표현 카드에 다 담지 못한 문법과 문화 이야기를 길게 풀어요. 글마다 한국어판과 스페인어판을 따로 썼으니, 원하는 언어로 골라 읽어 보세요. <span lang="es">Cada artículo está escrito dos veces, en coreano y en español. Elige tu idioma y lee con calma.</span></p></div>
   <div class="blog-grid" id="blog-cards" style="margin-top:24px"></div>
 </section>
 
@@ -1060,7 +1063,7 @@ var TEXT={
 "개인정보 관련 문의는 인스타그램":["Para consultas sobre privacidad, escríbenos por DM de Instagram a","For privacy questions, message us on Instagram at"],
 "DM으로 보내 주세요. 이 방침이 바뀌면 이 페이지에 업데이트 날짜와 함께 게시해요.":[". Si esta política cambia, lo publicaremos en esta página con la fecha de actualización.",". If this policy changes, we will post the update on this page with its date."],
 
-"블로그":["Blog","Blog"],"글 전체 보기 →":["Ver todos los artículos →","See all articles →"],"Blog · 문법과 문화 이야기":["Blog · Gramática y cultura","Blog · Grammar and culture"],"← 블로그 목록":["← Todos los artículos","← All articles"],"다른 글":["Más artículos","More articles"],"Más artículos":["다른 글","다른 글"],"표현 카드에 다 담지 못한 문법과 문화 이야기를 길게 풀어요. 한국어 설명 뒤에는 스페인어 요약(Resumen en español)이 붙어 있어요.":["Las historias de gramática y cultura que no caben en una tarjeta, contadas con calma. Cada artículo en coreano lleva un resumen en español al final.","The grammar and culture stories that do not fit on a card, told at length. Each Korean article ends with a Spanish summary."],"Gramática y cultura, con calma: cada artículo lleva un resumen en español al final.":["",""],"세 갈래 구경하기 →":["Ver las 3 rutas →","See the 3 paths →"],
+"블로그":["Blog","Blog"],"글 전체 보기 →":["Ver todos los artículos →","See all articles →"],"Blog · 문법과 문화 이야기":["Blog · Gramática y cultura","Blog · Grammar and culture"],"← 블로그 목록":["← Todos los artículos","← All articles"],"다른 글":["Más artículos","More articles"],"Más artículos":["다른 글","다른 글"],"표현 카드에 다 담지 못한 문법과 문화 이야기를 길게 풀어요. 글마다 한국어판과 스페인어판을 따로 썼으니, 원하는 언어로 골라 읽어 보세요.":["Las historias de gramática y cultura que no caben en una tarjeta, contadas con calma. Cada artículo está escrito dos veces, en coreano y en español: elige tu idioma.","The grammar and culture stories that do not fit on a card, told at length. Every article is written twice, once in Korean and once in Spanish — pick your language."],"Cada artículo está escrito dos veces, en coreano y en español. Elige tu idioma y lee con calma.":["",""],"세 갈래 구경하기 →":["Ver las 3 rutas →","See the 3 paths →"],
 "스페인어, 한국어·TOPIK, Cozy Korea 컬러링북 세 갈래로 정리했어요. 나에게 맞는 자료를 골라 보세요.":["Tres rutas claras: español, coreano · TOPIK y los libros para colorear Cozy Korea. Elige el material hecho para ti.","Three clear paths: Spanish, Korean · TOPIK, and the Cozy Korea coloring books. Pick the material made for you."],
 "스페인어, 한국어·TOPIK, 컬러링북. 필요한 쪽부터 보세요.":["Elige solo tu ruta: español, coreano · TOPIK o libros para colorear. Todo está ordenado en tres caminos.","Just pick your path: Spanish, Korean · TOPIK, or coloring books. Everything is sorted into three paths."],
 "무료 시트 모음":["Hojas gratis","Free cheat sheets"],
@@ -1194,6 +1197,9 @@ function applyLang(lang,save){
   b.setAttribute("aria-pressed",on?"true":"false");
  });
  renderCards();
+ if(typeof currentPostId!=="undefined"&&currentPostId
+    &&document.getElementById("view-post").classList.contains("on"))
+  renderPost(currentPostId,lang==="ko"?"ko":"es");
  fillDetail(currentDetail);
  if(typeof lbGroup!=="undefined"&&lbGroup.length&&typeof lbShow==="function")lbShow();
  if(save){try{window.localStorage.setItem("coreanohablante-lang",lang)}catch(e){}}
@@ -1359,7 +1365,8 @@ function renderExtra(e,i){
   +'</div></section>';
 }
 
-/* Blog articles: Korean body + Spanish summary at the end of each post. */
+/* Blog articles: every post is written twice, separately —
+   a Korean version (POSTS) and a Spanish version (POSTS_ES). */
 var POSTS=[
 {id:"ser-estar",date:"2026-12-27",tag:"스페인어 문법",mins:"4분",
  title:"«Soy cansado»라고 하면 왜 어색할까? ser와 estar, 그리고 -이에요/-에 있어요",
@@ -1383,12 +1390,10 @@ var POSTS=[
  +'<li><code>ser malo</code> 나쁘다 / <code>estar malo</code> 아프다, 상했다</li></ul>'
  +'<p>예를 들어 <code>Estoy aburrido</code>는 «심심해 죽겠어»라는 뜻이고, <code>Soy aburrido</code>는 «저는 지루한 사람이에요»라는 자기소개가 돼 버려요. 파티에서 이걸 틀리면 분위기가 묘해지겠죠.</p>'
  +'<h2>이렇게 연습해 보세요</h2>'
- +'<p>문장을 만들 때 «이건 정체성인가, 지금 상태인가»를 먼저 물어보세요. 직업·출신·성격·재료·시간(<code>Son las tres</code>, 세 시예요)은 ser, 감정·건강·위치·진행 중인 일(<code>Estoy estudiando</code>, 공부하고 있어요)은 estar예요. 표현 페이지의 A1 카드 «-이에요/예요 · -에 있어요»에서 문제 5개로 바로 확인해 볼 수도 있어요.</p>'
- +'<div class="resumen" lang="es"><h2>Resumen en español</h2>'
- +'<p>Para un coreanohablante, ser y estar son un solo verbo: <code>-이에요</code> para la identidad (<code>학생이에요</code>, soy estudiante) y <code>-에 있어요</code> para la ubicación (<code>책상 위에 있어요</code>, está sobre la mesa). Los estados se dicen con adjetivos: <code>피곤해요</code> (estoy cansado). Si estudias coreano, no busques dos verbos: busca la terminación.</p></div>'},
+ +'<p>문장을 만들 때 «이건 정체성인가, 지금 상태인가»를 먼저 물어보세요. 직업·출신·성격·재료·시간(<code>Son las tres</code>, 세 시예요)은 ser, 감정·건강·위치·진행 중인 일(<code>Estoy estudiando</code>, 공부하고 있어요)은 estar예요. 표현 페이지의 A1 카드 «-이에요/예요 · -에 있어요»에서 문제 5개로 바로 확인해 볼 수도 있어요.</p>'},
 {id:"eun-neun",date:"2026-12-26",tag:"한국어 문법",mins:"4분",
  title:"은/는과 이/가, 스페인어 화자가 가장 헷갈리는 조사",
- es:"은/는 vs. 이/가: el tema y el sujeto, sin miedo",
+ es:"은/는 (eun/neun) vs. 이/가 (i/ga): el tema y el sujeto, sin miedo",
  desc:"저는 학생이에요와 친구가 와요의 차이. 주제·대조의 은/는, 새 정보의 이/가를 질문과 대답으로 구분하는 법을 정리했어요.",
  body:'<p>한국어를 배우는 스페인어 화자에게 가장 어려운 문법을 하나 꼽으라면 단연 <code>은/는</code>과 <code>이/가</code>예요. 스페인어에는 조사가 없으니까요. «저는 학생이에요»와 «친구가 와요»에서 왜 조사가 다른지, 오늘은 질문과 대답으로 풀어 볼게요.</p>'
  +'<h2>은/는은 «주제», 이/가는 «새 정보»</h2>'
@@ -1404,9 +1409,7 @@ var POSTS=[
  +'<ul><li>자기소개, 이미 언급한 것, 대조 → <code>은/는</code></li>'
  +'<li>처음 등장하는 것, «누가/뭐가?»의 대답, 날씨·현상(<code>비가 와요</code>) → <code>이/가</code></li>'
  +'<li>받침이 있으면 <code>은/이</code>, 없으면 <code>는/가</code>예요. 책<b>은</b>, 저<b>는</b>, 친구<b>가</b>, 학생<b>이</b>.</li></ul>'
- +'<p>표현 페이지 A1 카드 «은/는 · 이/가»에서 예문과 문제로 한 번 더 확인해 보세요.</p>'
- +'<div class="resumen" lang="es"><h2>Resumen en español</h2>'
- +'<p><code>은/는</code> presenta el tema o marca contraste: <code>저는 학생이에요</code> (en cuanto a mí, soy estudiante), <code>저는 커피, 친구는 차</code> (yo café, mi amigo té). <code>이/가</code> marca el sujeto que trae información nueva y responde a «¿quién?»: <code>친구가 와요</code> (viene un amigo). Con consonante final: <code>은/이</code>; sin ella: <code>는/가</code>.</p></div>'},
+ +'<p>표현 페이지 A1 카드 «은/는 · 이/가»에서 예문과 문제로 한 번 더 확인해 보세요.</p>'},
 {id:"por-para",date:"2026-12-25",tag:"스페인어 문법",mins:"4분",
  title:"por와 para, «때문에»와 «위해서»로 가르는 법",
  es:"Por o para: causa contra finalidad",
@@ -1429,12 +1432,10 @@ var POSTS=[
  +'<h2>자주 쓰는 덩어리</h2>'
  +'<ul><li><code>por favor</code> 부탁해요 / <code>por supuesto</code> 물론이죠 / <code>por fin</code> 드디어</li>'
  +'<li><code>para siempre</code> 영원히 / <code>para nada</code> 전혀 아니에요 / <code>¿para qué?</code> 왜, 무엇을 위해?</li></ul>'
- +'<p>표현 페이지 B1 카드 «-때문에 · -위해»에서 예문과 문제 5개로 연습해 보세요.</p>'
- +'<div class="resumen" lang="es"><h2>Resumen en español</h2>'
- +'<p>En coreano el contraste se ve claro: la causa lleva <code>-때문에</code> (<code>비 때문에 못 갔어요</code>, no pude ir por la lluvia) y la finalidad lleva <code>-위해</code> (<code>너를 위한 거예요</code>, esto es para ti). Si en español dudas entre por y para, pregúntate: ¿es la causa o la meta?</p></div>'},
+ +'<p>표현 페이지 B1 카드 «-때문에 · -위해»에서 예문과 문제 5개로 연습해 보세요.</p>'},
 {id:"jukgetda",date:"2026-12-24",tag:"표현 이야기",mins:"3분",
  title:"«배고파 죽겠어»와 «Me muero de hambre», 과장이 똑같은 두 언어",
- es:"Me muero de… y -아/어 죽겠다: la misma exageración",
+ es:"Me muero de… y -아/어 죽겠다 (jukgetda): la misma exageración",
  desc:"한국어의 -아/어 죽겠다와 스페인어의 morirse de는 구조까지 닮았어요. 배고픔부터 심심함까지, 과장 표현을 짝으로 외우는 법이에요.",
  body:'<p>한국어와 스페인어는 멀리 떨어진 언어지만, 과장하는 방식이 신기하게 닮았어요. 한국어로 «배고파 죽겠어», 스페인어로 <code>Me muero de hambre</code>. 둘 다 직역하면 «배고파서 죽겠다»예요.</p>'
  +'<h2>구조가 나란히 놓여요</h2>'
@@ -1447,9 +1448,7 @@ var POSTS=[
  +'<h2>문법 포인트 두 개</h2>'
  +'<p>한국어 쪽에서는 형용사 활용이 핵심이에요. <code>배고프다</code>는 <code>ㅡ</code>가 떨어져 <code>배고파</code>가 되고, <code>목마르다</code>는 <code>목말라</code>가 돼요. 스페인어 쪽에서는 <code>morirse</code>가 재귀동사라 <code>me muero, te mueres, se muere</code>처럼 주어에 맞춰 바뀌고, <code>o</code>가 <code>ue</code>로 변하는 불규칙도 있어요.</p>'
  +'<h2>언제 쓰면 좋을까</h2>'
- +'<p>둘 다 친구 사이의 구어 표현이에요. 어른 앞에서는 한국어로 «배가 많이 고픕니다»처럼 낮춰 말하고, 스페인어로도 <code>Tengo mucha hambre</code>가 무난해요. 반대로 친구끼리는 과장이 곧 친근함이에요. 릴스 «배고파 죽겠어» 페이지에서 예문과 문제로 확인해 보세요.</p>'
- +'<div class="resumen" lang="es"><h2>Resumen en español</h2>'
- +'<p>El coreano exagera igual que el español: <code>배고파 죽겠어</code> (baegopa jukgesseo) es «me muero de hambre». El patrón es adjetivo conjugado + <code>죽겠어</code>: <code>목말라 죽겠어</code> (de sed), <code>추워 죽겠어</code> (de frío), <code>심심해 죽겠어</code> (de aburrimiento). Es coloquial y cariñoso entre amigos.</p></div>'},
+ +'<p>둘 다 친구 사이의 구어 표현이에요. 어른 앞에서는 한국어로 «배가 많이 고픕니다»처럼 낮춰 말하고, 스페인어로도 <code>Tengo mucha hambre</code>가 무난해요. 반대로 친구끼리는 과장이 곧 친근함이에요. 릴스 «배고파 죽겠어» 페이지에서 예문과 문제로 확인해 보세요.</p>'},
 {id:"edad-uvas",date:"2026-12-23",tag:"문화 이야기",mins:"4분",
  title:"몇 년생이에요? 한국 나이와 스페인의 포도 열두 알",
  es:"¿De qué año eres? La edad coreana y las doce uvas",
@@ -1465,29 +1464,145 @@ var POSTS=[
  +'<h2>페루: 감자 삼천 종</h2>'
  +'<p>남미 안데스가 고향인 감자는 페루에만 삼천 종이 넘는다고 해요. 스페인에서는 감자를 <code>patata</code>, 페루를 비롯한 남미에서는 <code>papa</code>라고 불러요. 같은 스페인어라도 대서양을 건너면 단어가 바뀌는 대표적인 예예요. 한국어로 «감자» 하나인 것이 스페인어에서는 두 개가 되는 셈이죠.</p>'
  +'<h2>연말 인사로 마무리</h2>'
- +'<p>한국어로는 <code>한 해 수고했어요</code>, <code>새해 복 많이 받으세요</code>, <code>내년에도 잘 부탁해요</code>. 스페인어로는 <code>Gracias por este año</code>, <code>¡Feliz Año Nuevo!</code>예요. 표현 페이지의 특집 카드 두 장에서 예문과 함께 볼 수 있어요.</p>'
- +'<div class="resumen" lang="es"><h2>Resumen en español</h2>'
- +'<p>En Corea la edad se pregunta por el año de nacimiento: <code>몇 년생이에요?</code> Con el sistema tradicional, un bebé nacido el 31 de diciembre cumplía dos años al día siguiente. En España, las doce uvas marcan la Nochevieja; en Perú hay más de tres mil variedades de papa (patata en España). Tres países, tres formas de contar el año.</p></div>'}];
+ +'<p>한국어로는 <code>한 해 수고했어요</code>, <code>새해 복 많이 받으세요</code>, <code>내년에도 잘 부탁해요</code>. 스페인어로는 <code>Gracias por este año</code>, <code>¡Feliz Año Nuevo!</code>예요. 표현 페이지의 특집 카드 두 장에서 예문과 함께 볼 수 있어요.</p>'}];
+/* Spanish version of every article, written separately for Spanish
+   speakers (Korean examples carry romanization). The Korean version
+   of the Spanish-grammar posts teaches Spanish to Korean readers;
+   these teach the Korean side to Spanish readers. */
+var POSTS_ES={
+"ser-estar":{desc:"En coreano no hay dos verbos «ser»: la identidad lleva -이에요, el lugar -에 있어요 y los estados se dicen con adjetivos. El contraste ser/estar, visto desde el coreano.",
+ body:'<p>Si hablas español y empiezas con el coreano, seguro que buscas dos verbos: uno para ser y otro para estar. No están. El coreano reparte ese trabajo entre una terminación, <code>-이에요/예요</code> (-ieyo/yeyo), un verbo de existencia, <code>있어요</code> (isseoyo), y los adjetivos conjugados. Hoy lo ordenamos con calma.</p>'
+ +'<h2>La idea básica: identidad y lugar</h2>'
+ +'<p>La identidad —quién eres, de dónde eres, a qué te dedicas— se dice con <code>-이에요</code> tras consonante y <code>-예요</code> tras vocal. El lugar donde algo está lleva <code>-에 있어요</code>.</p>'
+ +'<div class="ex-box"><p><code>저는 학생이에요.</code> (jeoneun haksaeng-ieyo) Soy estudiante.</p>'
+ +'<p><code>저는 한국 사람이에요.</code> (jeoneun hanguk saram-ieyo) Soy de Corea.</p>'
+ +'<p><code>책은 책상 위에 있어요.</code> (chaegeun chaeksang wie isseoyo) El libro está sobre la mesa.</p>'
+ +'<p><code>지금 집에 있어요.</code> (jigeum jibe isseoyo) Ahora estoy en casa.</p></div>'
+ +'<h2>¿Y los estados? Adjetivos, sin verbo</h2>'
+ +'<p>Donde el español dice estar + adjetivo, el coreano conjuga el adjetivo y punto. No hay ningún «estar» delante:</p>'
+ +'<div class="ex-box"><p><code>피곤해요.</code> (pigonhaeyo) Estoy cansado/a.</p>'
+ +'<p><code>배고파요.</code> (baegopayo) Tengo hambre.</p>'
+ +'<p><code>바빠요.</code> (bappayo) Estoy ocupado/a.</p>'
+ +'<p><code>행복해요.</code> (haengbokhaeyo) Estoy feliz.</p></div>'
+ +'<p>Por eso no se dice «저는 피곤이에요»: <code>피곤하다</code> es un adjetivo y se conjuga <code>피곤해요</code>. La terminación <code>-이에요</code> es solo para sustantivos.</p>'
+ +'<h2>El mapa ser/estar → coreano</h2>'
+ +'<ul><li>ser + sustantivo (identidad, origen, profesión) → <code>-이에요/예요</code>: <code>의사예요</code> (uisayeyo, soy médico/a)</li>'
+ +'<li>estar + lugar → <code>-에 있어요</code>: <code>학교에 있어요</code> (hakgyoe isseoyo, estoy en la escuela)</li>'
+ +'<li>estar + adjetivo (estado) → adjetivo conjugado: <code>추워요</code> (chuwoyo, tengo frío)</li>'
+ +'<li>ser + adjetivo (carácter) → también adjetivo conjugado: <code>착해요</code> (chakhaeyo, es buena persona), <code>똑똑해요</code> (ttokttokhaeyo, es inteligente). En coreano el carácter y el estado usan la misma forma; lo decide el adjetivo, no el verbo.</li></ul>'
+ +'<h2>Pares que en español cambian con ser/estar</h2>'
+ +'<p>Los famosos pares ser listo / estar listo en coreano son palabras distintas, así que no hay trampa:</p>'
+ +'<ul><li><code>똑똑해요</code> soy listo (inteligente) / <code>준비됐어요</code> (junbidwaesseoyo) estoy listo (preparado)</li>'
+ +'<li><code>심심해요</code> (simsimhaeyo) estoy aburrido / <code>지루한 사람이에요</code> (jiruhan saram-ieyo) soy una persona aburrida</li>'
+ +'<li><code>맛있어요</code> (masisseoyo) está bueno (la comida) / <code>착해요</code> es bueno (la persona)</li>'
+ +'<li><code>아파요</code> (apayo) estoy enfermo, me duele / <code>나빠요</code> (nappayo) es malo</li></ul>'
+ +'<h2>Practica así</h2>'
+ +'<p>Antes de hablar pregúntate: ¿identidad, lugar o estado? Identidad → <code>-이에요</code>, lugar → <code>-에 있어요</code>, estado → adjetivo conjugado. En la tarjeta A1 «-이에요/예요 · -에 있어요» de las expresiones tienes ejemplos y 5 preguntas para comprobarlo.</p>'},
+"eun-neun":{desc:"저는 학생이에요 frente a 친구가 와요: 은/는 presenta el tema y marca contraste; 이/가 trae la información nueva. Cómo distinguirlas con preguntas y respuestas.",
+ body:'<p>Si hay una gramática que más cuesta a los hispanohablantes, es esta: <code>은/는</code> (eun/neun) y <code>이/가</code> (i/ga). En español no hay partículas, así que cuesta ver para qué sirven. ¿Por qué <code>저는 학생이에요</code> y <code>친구가 와요</code> llevan partículas distintas? Hoy lo vemos con preguntas y respuestas.</p>'
+ +'<h2>은/는 es el tema; 이/가, la información nueva</h2>'
+ +'<p><code>은/는</code> presenta el tema de la frase: «en cuanto a mí…». Por eso al presentarte dices <code>저는 학생이에요</code> (jeoneun haksaeng-ieyo, soy estudiante). <code>이/가</code>, en cambio, señala al sujeto que trae la noticia: <code>친구가 와요</code> (chinguga wayo, viene un amigo) responde a «¿quién viene?».</p>'
+ +'<div class="ex-box"><p><code>누가 와요?</code> (nuga wayo?) ¿Quién viene? — <code>친구가 와요.</code> (la respuesta, información nueva → 이/가)</p>'
+ +'<p><code>친구는 뭐 해요?</code> (chinguneun mwo haeyo?) ¿Y tu amigo, qué hace? — <code>친구는 공부해요.</code> (chinguneun gongbuhaeyo, tema ya conocido → 은/는)</p>'
+ +'<p><code>저는 커피, 친구는 차를 마셔요.</code> (jeoneun keopi, chinguneun chareul masyeoyo) Yo tomo café y mi amigo, té. (contraste → 은/는)</p></div>'
+ +'<h2>Para contrastar, 은/는</h2>'
+ +'<p>La otra cara de <code>은/는</code> es el contraste. Al poner dos cosas lado a lado, ambas llevan <code>은/는</code>: <code>저는 커피를 마시고, 친구는 차를 마셔요</code>. En español hacemos algo parecido al mantener el pronombre: «Yo tomo café y mi amigo, té».</p>'
+ +'<h2>Comparado con el español</h2>'
+ +'<p>En español el sujeto se omite a menudo: «Soy estudiante», y si dices «Yo soy estudiante» suena a énfasis o contraste. <code>은/는</code> hace un trabajo parecido: levanta el tema y dice «de esto vamos a hablar». <code>이/가</code>, en cambio, apunta: «¡esta persona!», y por eso la respuesta a «¿quién?» casi siempre lleva <code>이/가</code>.</p>'
+ +'<h2>Trucos prácticos</h2>'
+ +'<ul><li>Presentarte, hablar de algo ya mencionado, contrastar → <code>은/는</code></li>'
+ +'<li>Algo que aparece por primera vez, respuesta a «¿quién/qué?», fenómenos como <code>비가 와요</code> (biga wayo, llueve) → <code>이/가</code></li>'
+ +'<li>Tras consonante final: <code>은/이</code> (<code>책은</code> chaegeun, <code>학생이</code> haksaengi); tras vocal: <code>는/가</code> (<code>저는</code> jeoneun, <code>친구가</code> chinguga).</li></ul>'
+ +'<p>En la tarjeta A1 «은/는 · 이/가» de las expresiones puedes repasarlo con ejemplos y preguntas.</p>'},
+"por-para":{desc:"La causa lleva -때문에 y la finalidad -위해 o -려고. El contraste por/para visto desde el coreano, con sus trampas: precio, paso y plazos.",
+ body:'<p>En español, por y para se confunden; en coreano el contraste se ve clarísimo, porque la causa y la finalidad tienen formas distintas: <code>-때문에</code> (ttaemune) para la causa y <code>-위해</code> (wihae) o <code>-려고</code> (ryeogo) para la finalidad. Si estudias coreano, esta es tu brújula.</p>'
+ +'<h2>-때문에: la causa (por)</h2>'
+ +'<div class="ex-box"><p><code>비 때문에 못 갔어요.</code> (bi ttaemune mot gasseoyo) No pude ir por la lluvia.</p>'
+ +'<p><code>너 때문에 늦었어요.</code> (neo ttaemune neujeosseoyo) Llegué tarde por tu culpa.</p></div>'
+ +'<p>Ojo: <code>-때문에</code> suena a menudo a culpa («por tu culpa»). Para la causa positiva se usa <code>-덕분에</code> (deokbune): <code>네 덕분에 웃었어요</code> (ne deokbune useosseoyo, gracias a ti me reí).</p>'
+ +'<p>Pero por no siempre es <code>-때문에</code>. El precio y el paso por un lugar usan otras formas:</p>'
+ +'<div class="ex-box"><p><code>10유로에 샀어요.</code> (sip yuroe sasseoyo) Lo compré por diez euros. (precio → 에)</p>'
+ +'<p><code>공원을 지나가요.</code> (gongwoneul jinagayo) Paso por el parque. (paso → 을/를 지나가다)</p></div>'
+ +'<h2>-위해 y -려고: la finalidad (para)</h2>'
+ +'<div class="ex-box"><p><code>이건 너를 위한 거예요.</code> (igeon neoreul wihan geoyeyo) Esto es para ti. (destinatario → -를 위한)</p>'
+ +'<p><code>여행하려고 공부해요.</code> (yeohaengharyeogo gongbuhaeyo) Estudio para viajar. (finalidad con verbo → -려고)</p>'
+ +'<p><code>내일까지예요.</code> (naeilkkajiyeyo) Es para mañana. (plazo → -까지)</p>'
+ +'<p><code>마드리드로 출발해요.</code> (madeurideuro chulbalhaeyo) Salimos para Madrid. (dirección → -로)</p></div>'
+ +'<p>La imagen es «hacia»: hacia una persona, hacia una meta, hacia una fecha, hacia un lugar. Eso es para, y en coreano cada «hacia» tiene su forma.</p>'
+ +'<h2>Las dos en una frase</h2>'
+ +'<p><code>너 때문에 스페인어를 공부해, 너와 여행하려고.</code> (neo ttaemune seupeineoreul gongbuhae, neowa yeohaengharyeogo) Estudio español por ti, para viajar contigo. La primera parte es la causa; la segunda, la meta. Con esta frase en la cabeza, por y para dejan de pelearse.</p>'
+ +'<h2>Expresiones hechas</h2>'
+ +'<ul><li>por favor → <code>부탁해요</code> (butakhaeyo) / por supuesto → <code>물론이죠</code> (mullonijyo) / por fin → <code>드디어</code> (deudieo)</li>'
+ +'<li>para siempre → <code>영원히</code> (yeongwonhi) / para nada → <code>전혀 아니에요</code> (jeonhyeo anieyo) / ¿para qué? → <code>왜요? 무엇을 위해서요?</code> (waeyo? mueoseul wihaeseoyo?)</li></ul>'
+ +'<p>En la tarjeta B1 «-때문에 · -위해» tienes ejemplos y 5 preguntas para practicar.</p>'},
+"jukgetda":{desc:"배고파 죽겠어 y «me muero de hambre» exageran igual. Del hambre al aburrimiento: cómo memorizar estas expresiones en pareja.",
+ body:'<p>El coreano y el español están lejos, pero exageran de la misma manera. En coreano, <code>배고파 죽겠어</code> (baegopa jukgesseo); en español, «me muero de hambre». Literalmente, las dos dicen lo mismo: tengo tanta hambre que me muero.</p>'
+ +'<h2>Las estructuras, lado a lado</h2>'
+ +'<div class="ex-box"><p><code>배고파 죽겠어.</code> (baegopa jukgesseo) = Me muero de hambre.</p>'
+ +'<p><code>목말라 죽겠어.</code> (mongmalla jukgesseo) = Me muero de sed.</p>'
+ +'<p><code>추워 죽겠어.</code> (chuwo jukgesseo) = Me muero de frío.</p>'
+ +'<p><code>웃겨 죽겠어.</code> (utgyeo jukgesseo) = Me muero de risa.</p>'
+ +'<p><code>심심해 죽겠어.</code> (simsimhae jukgesseo) = Me muero de aburrimiento.</p></div>'
+ +'<p>El coreano conjuga el adjetivo y añade <code>죽겠어</code> (jukgesseo, «me muero»); el español usa morirse de + sustantivo. La dirección es contraria, pero el dibujo —«tan… que me muero»— es idéntico.</p>'
+ +'<h2>Dos puntos de gramática</h2>'
+ +'<p>En coreano manda la conjugación del adjetivo: <code>배고프다</code> (baegopeuda, tener hambre) pierde la ㅡ y queda <code>배고파</code>; <code>목마르다</code> (mongmareuda, tener sed) se convierte en <code>목말라</code>. Y <code>죽겠어</code> es la forma informal; con respeto se dice <code>죽겠어요</code> (jukgesseoyo), aunque entre amigos lo normal es la corta.</p>'
+ +'<p>En español, morirse es reflexivo e irregular: me muero, te mueres, se muere. Si tu lengua es el español, ya tienes la mitad del patrón aprendida: solo cambia el adjetivo coreano.</p>'
+ +'<h2>Cuándo usarlo</h2>'
+ +'<p>En las dos lenguas es lenguaje de amigos. Ante una persona mayor, en coreano se baja el tono: <code>배가 많이 고픕니다</code> (baega mani gopeumnida, tengo mucha hambre); en español, «tengo mucha hambre» y listo. Entre amigos, en cambio, la exageración es cariño. En la página del reel «배고파 죽겠어» tienes ejemplos y preguntas para comprobarlo.</p>'},
+"edad-uvas":{desc:"Con el sistema tradicional, un bebé nacido el 31 de diciembre cumplía dos años al día siguiente. La edad coreana, las doce uvas y las tres mil papas de Perú.",
+ body:'<p>Al cerrar el año, cada país cuenta el tiempo a su manera. Corea contaba la edad, España cuenta uvas y Perú cuenta papas. Hoy contamos con calma la historia del especial de datos curiosos.</p>'
+ +'<h2>Corea: «¿De qué año eres?»</h2>'
+ +'<p>En Corea, la pregunta natural sobre la edad no es «¿cuántos años tienes?», sino <code>몇 년생이에요?</code> (myeot nyeonsaeng-ieyo?, ¿de qué año eres?). Con el sistema tradicional, al nacer ya tenías un año, y cada 1 de enero todo el mundo sumaba uno más. Así, un bebé nacido el 31 de diciembre cumplía dos años al día siguiente. Hoy la edad oficial es la internacional, pero la costumbre de preguntar el año de nacimiento sigue viva: saber si alguien es de tu año, mayor o menor decide el tono con el que le hablas.</p>'
+ +'<h2>España: las doce uvas</h2>'
+ +'<p>En España, la noche del 31 de diciembre, las campanadas de medianoche suenan doce veces y hay que comer una uva con cada una: las doce uvas. Si te las comes todas, los doce meses del año nuevo vendrán con suerte. Las campanadas van más rápido de lo que parece, así que la escena típica es la boca llena de uvas y mucha risa.</p>'
+ +'<div class="ex-box"><p><code>몇 년생이에요?</code> (myeot nyeonsaeng-ieyo?) ¿De qué año eres?</p>'
+ +'<p><code>종소리가 울리면 포도를 한 알씩 먹어요.</code> (jongsoriga ullimyeon podoreul han alssik meogeoyo) Cuando suenan las campanadas, comemos una uva con cada una.</p>'
+ +'<p><code>새해 복 많이 받으세요!</code> (saehae bok mani badeuseyo!) ¡Feliz Año Nuevo!</p></div>'
+ +'<h2>Perú: tres mil papas</h2>'
+ +'<p>La papa, originaria de los Andes, tiene solo en Perú más de tres mil variedades. En España se dice patata; en Perú y gran parte de Latinoamérica, papa. Es el ejemplo clásico de cómo el español cambia al cruzar el Atlántico: lo que en coreano es una sola palabra, <code>감자</code> (gamja), en español son dos.</p>'
+ +'<h2>Para cerrar: saludos de fin de año</h2>'
+ +'<p>En coreano: <code>한 해 수고했어요</code> (han hae sugohaesseoyo, gracias por este año), <code>새해 복 많이 받으세요</code> (¡feliz Año Nuevo!) y <code>내년에도 잘 부탁해요</code> (naenyeonedo jal butakhaeyo, seguimos el año que viene). En las dos tarjetas especiales de las expresiones puedes verlos con ejemplos.</p>'}
+};
+var POST_TAG_ES={"스페인어 문법":"Gramática española","한국어 문법":"Gramática coreana","표현 이야기":"Expresiones","문화 이야기":"Cultura"};
+function postMeta(p,lang){
+ return p.date+' · '+(lang==="ko"?p.tag:(POST_TAG_ES[p.tag]||p.tag))
+  +' · '+(lang==="ko"?p.mins:p.mins.replace("분"," min"))
+  +' · '+(lang==="ko"?"솔이 · 귤이":"Soli · Gyuli");
+}
 function blogCardHTML(p){
- return '<button class="blog-card" data-post="'+esc(p.id)+'"><span class="meta">'+esc(p.date)+' · '+esc(p.tag)+' · '+esc(p.mins)+'</span>'
-  +'<h3>'+esc(p.title)+'</h3><span class="es-sub" lang="es">'+esc(p.es)+'</span>'
-  +'<p>'+esc(p.desc)+'</p><span class="go">'+esc(t("blogGo"))+'</span></button>';
+ var es=POSTS_ES[p.id]||{},ko=LANG==="ko";
+ return '<button class="blog-card" data-post="'+esc(p.id)+'"><span class="meta">'+esc(postMeta(p,ko?"ko":"es"))+'</span>'
+  +'<h3'+(ko?'':' lang="es"')+'>'+esc(ko?p.title:p.es)+'</h3>'
+  +'<span class="es-sub" lang="'+(ko?"es":"ko")+'">'+esc(ko?p.es:p.title)+'</span>'
+  +'<p'+(ko?'':' lang="es"')+'>'+esc(ko?p.desc:(es.desc||p.desc))+'</p>'
+  +'<span class="go">'+esc(t("blogGo"))+'</span></button>';
 }
 function renderBlog(){
  document.getElementById("home-blog").innerHTML=POSTS.slice(0,3).map(blogCardHTML).join("");
  document.getElementById("blog-cards").innerHTML=POSTS.map(blogCardHTML).join("");
 }
-function openPost(id){
+var currentPostId=null;
+function renderPost(id,lang){
  var p=POSTS.filter(function(x){return x.id===id})[0]||POSTS[0];
+ currentPostId=p.id;
+ var es=POSTS_ES[p.id]||{},ko=lang==="ko";
  document.getElementById("post-body").innerHTML=
-  '<h1 style="font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.35">'+esc(p.title)+'</h1>'
-  +'<p class="es-sub" lang="es">'+esc(p.es)+'</p>'
-  +'<p class="meta">'+esc(p.date)+' · '+esc(p.tag)+' · '+esc(p.mins)+' · 솔이 · 귤이</p>'
-  +p.body;
+  '<div class="post-lang" role="group" aria-label="한국어 · Español">'
+  +'<button type="button" data-post-lang="ko" aria-pressed="'+(ko?"true":"false")+'" class="'+(ko?"on":"")+'">한국어</button>'
+  +'<button type="button" data-post-lang="es" aria-pressed="'+(ko?"false":"true")+'" class="'+(ko?"":"on")+'">Español</button></div>'
+  +'<h1'+(ko?'':' lang="es"')+' style="font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.35">'+esc(ko?p.title:p.es)+'</h1>'
+  +'<p class="es-sub" lang="'+(ko?"es":"ko")+'">'+esc(ko?p.es:p.title)+'</p>'
+  +'<p class="meta">'+esc(postMeta(p,lang))+'</p>'
+  +'<div lang="'+lang+'">'+(ko?p.body:(es.body||p.body))+'</div>';
  document.getElementById("post-more").innerHTML=POSTS.filter(function(x){return x.id!==p.id}).slice(0,3).map(blogCardHTML).join("");
+}
+function openPost(id){
+ renderPost(id,LANG==="ko"?"ko":"es");
  showView("post");
 }
 document.addEventListener("click",function(ev){
+ var l=ev.target.closest("[data-post-lang]");
+ if(l&&currentPostId){renderPost(currentPostId,l.getAttribute("data-post-lang"));return}
  var b=ev.target.closest("[data-post]");
  if(b)openPost(b.getAttribute("data-post"));
 });
