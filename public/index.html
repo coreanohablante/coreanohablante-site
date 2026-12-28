@@ -843,6 +843,142 @@ nav.main button{padding:6px 7px;font-size:.93rem}
 .seo-dir li .lv{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--tang);font-weight:600;margin-right:6px}
 @media(max-width:720px){.seo-dir ul{grid-template-columns:1fr}}
 </style>
+<style>
+/* ============================================================
+   Refinement pass — Emil Kowalski (motion) · Impeccable (type,
+   spacing, color detail) · Taste (restraint, one strong idea)
+   Preserves the paper-and-ink editorial world; polishes it.
+   ============================================================ */
+:root{
+  /* Impeccable — color taken from the 솔이·귤이 artwork, deepened
+     one step so text accents clear 4.5:1 on the paper ground */
+  --ink:#211a13; --muted:#655a4c; --line:#e2dacb;
+  --tang:#c24e00; --tang-soft:#f9e8d8;
+  --mint:#1c6b57; --mint-soft:#e0efe8;
+  --sun:#a87400; --sun-soft:#f6ecd0;
+  --sky:#2c5982; --pink:#a93357; --plum:#55458a;
+  /* Emil — the only easing tokens on the page. Strong ease-out for
+     entrances, strong ease-in-out for on-screen movement, iOS drawer
+     curve. Never ease-in, never a weak built-in curve. */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  scrollbar-color:var(--line) transparent;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#f3ecdf;--muted:#b3a58f;--line:#3c362c;
+  --tang:#f07d2e;--tang-soft:#3d2412;--mint:#4fbfa3;--mint-soft:#17332b;
+  --sun:#e0aa3e;--sky:#7fb0dd;--pink:#e58aa8;--plum:#b3a3e0}
+}
+html{scroll-padding-top:88px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--sun-soft);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line);border:3px solid var(--bg);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid var(--tang);outline-offset:3px;border-radius:2px}
+
+/* ---- Impeccable: type — balanced headings, pretty body wrap,
+        one clear scale step between display and section titles ---- */
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.55rem);line-height:1.18;letter-spacing:-.03em}
+.hero .lede{font-size:1.05rem;line-height:1.75;max-width:33rem}
+.page-title h1{letter-spacing:-.03em;line-height:1.22}
+.sec-head h2{font-size:1.5rem;letter-spacing:-.025em}
+.card .ko{letter-spacing:-.02em}
+.price,.price-new,.price-old,.list-count,.quiz-score,.code-chip,.vol .price{font-variant-numeric:tabular-nums}
+
+/* ---- Impeccable: spacing rhythm — more air above a heading than
+        below it, one 8px-based cadence across sections ---- */
+.hero{padding:64px 0 48px;gap:48px}
+section.block{margin-top:60px}
+.sec-head{padding-top:18px;margin-bottom:22px}
+.page-title{padding:48px 0 8px}
+.detail-hero{padding:44px 28px}
+.grid,.blog-grid{gap:16px}
+.card,.blog-card{padding:22px}
+footer.site{margin-top:72px}
+
+/* ---- Taste: quiet the costume. No 01/02/03 numbering, no filled
+        pastel badges, no uppercase-mono eyebrows. Level stays
+        legible as a small outlined label in its own color. ---- */
+.step .num::before{content:none}
+.step .num{font-family:"Noto Serif KR",serif;font-style:italic;font-weight:700;
+  font-size:1.5rem;color:var(--tang);letter-spacing:0}
+.badge{background:transparent;border:1px solid color-mix(in srgb,currentColor 42%,transparent);
+  border-radius:3px;padding:2px 8px}
+.b-A1{color:#8a5f00}.b-A2{color:var(--tang)}.b-B1{color:var(--mint)}.b-B2{color:var(--sky)}
+.b-C1{color:var(--plum)}.b-C2{color:var(--pink)}.b-SP{color:var(--tang)}
+.b-type,.b-draft{color:var(--muted)}.b-live{color:var(--tang)}.b-free{color:var(--mint)}
+@media (prefers-color-scheme:dark){.b-A1{color:var(--sun)}}
+.sec-head .es{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;
+  letter-spacing:0;text-transform:none;font-size:.9rem}
+.extra .sub,.detail-tags .tag-label,.free-aux-label,.free-group-head span{
+  letter-spacing:.02em;text-transform:none;font-family:"IBM Plex Sans KR",sans-serif;font-weight:700}
+.seo-dir h3{letter-spacing:.02em;text-transform:none;font-family:"IBM Plex Sans KR",sans-serif;font-size:.95rem}
+.intro-lang .lang-tag{letter-spacing:.02em;text-transform:none}
+.tag-chip{border-color:transparent;background:none;padding:1px 2px}
+.chip{font-family:"IBM Plex Sans KR",sans-serif;font-size:.84rem}
+
+/* ---- Emil: motion with a job. View changes are occasional, so they
+        earn a short entrance; presses are feedback at 160ms;
+        hovers are gated to fine pointers and stay near-imperceptible.
+        Everything runs on transform/opacity only. ---- */
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.view.on{animation:viewIn 260ms var(--ease-out)}
+.btn{transition:transform 160ms var(--ease-out),background-color 180ms var(--ease-out),
+  border-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.card,.blog-card,.vol{transition:border-color 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.card-main:active,.cover-btn:active,.samples button:active,.cover-row button:active{transform:scale(.98)}
+.card-main,.cover-btn,.samples button,.cover-row button{transition:transform 160ms var(--ease-out)}
+nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160ms var(--ease-out)}
+.lang-switch button{transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.filters button{transition:background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),
+  color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+.filters button:active{transform:scale(.97)}
+.quiz .opts button{transition:background-color 180ms var(--ease-out),border-color 180ms var(--ease-out),
+  color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+.quiz .opts button:active{transform:scale(.98)}
+.seo-dir li a,.insta-link,.free-aux a{transition:color 160ms var(--ease-out)}
+.cover-row img,.vol img.cover{transition:border-color 200ms var(--ease-out),transform 200ms var(--ease-out)}
+/* Toasts confirm frequent actions (copy code): Sonner's shape, but
+   at the short end — 250ms, shorter travel, exits the way it came. */
+.toast{transition:transform 250ms ease,opacity 250ms ease;opacity:0}
+.toast.show{opacity:1}
+/* Modal is the one surface allowed to scale in, from .96, centered. */
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes lbFade{from{opacity:0}to{opacity:1}}
+.lightbox.on{animation:lbFade 200ms var(--ease-out)}
+.lightbox.on img{animation:lbIn 250ms var(--ease-out)}
+.lightbox .lb-nav button,.lightbox .lb-close{transition:background-color 180ms var(--ease-out),transform 160ms var(--ease-out)}
+.lightbox .lb-nav button:active,.lightbox .lb-close:active{transform:scale(.96)}
+/* One authored entrance for card groups, staggered 30ms a step,
+   done in under half a second and never blocking a tap. */
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.grid>.card,.blog-grid>.blog-card,.series>.vol{animation:cardIn 300ms var(--ease-out) both}
+.grid>*:nth-child(2),.blog-grid>*:nth-child(2),.series>*:nth-child(2){animation-delay:30ms}
+.grid>*:nth-child(3),.blog-grid>*:nth-child(3),.series>*:nth-child(3){animation-delay:60ms}
+.grid>*:nth-child(4),.blog-grid>*:nth-child(4),.series>*:nth-child(4){animation-delay:90ms}
+.grid>*:nth-child(5),.blog-grid>*:nth-child(5),.series>*:nth-child(5){animation-delay:120ms}
+.grid>*:nth-child(6),.blog-grid>*:nth-child(6),.series>*:nth-child(6){animation-delay:150ms}
+.grid>*:nth-child(n+7),.blog-grid>*:nth-child(n+7),.series>*:nth-child(n+7){animation-delay:180ms}
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.blog-card:hover,.vol:hover{transform:translateY(-2px)}
+  .cover-row button:hover img,.vol .cover-btn:hover img.cover{transform:translateY(-2px)}
+}
+/* Reduced motion: keep the fade that aids comprehension,
+   drop every movement with it. */
+@media (prefers-reduced-motion:reduce){
+  .view.on,.grid>.card,.blog-grid>.blog-card,.series>.vol,
+  .lightbox.on,.lightbox.on img{animation-name:lbFade;animation-duration:120ms;transform:none}
+  .grid>.card,.blog-grid>.blog-card,.series>.vol{animation-name:lbFade}
+  .btn:active,.card-main:active,.filters button:active,.quiz .opts button:active{transform:none}
+  .card:hover,.blog-card:hover,.vol:hover{transform:none}
+  .toast{transition-duration:120ms}
+}
+@media(max-width:720px){.hero{padding-top:40px;gap:30px}section.block{margin-top:48px}}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7182667932870043" crossorigin="anonymous"></script>
 </head>
 <body>
