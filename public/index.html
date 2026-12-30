@@ -1213,6 +1213,77 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
 .ws-panel[hidden]{display:none!important}
 .ws-panel .page-title{padding-top:22px}
 @media(max-width:720px){.ws-level-head{margin-top:28px}}
+/* Free notice (무료 표시) — band follows the site language via .intro-lang */
+.ws-free-band{margin-top:24px}
+.ws-free-note.intro-lang{margin:0;padding:18px 22px;background:var(--mint-soft);
+  border:1.5px solid var(--mint);border-radius:6px;text-align:center;
+  font-family:"Noto Serif KR",serif;font-weight:700;font-size:1.38rem;letter-spacing:-.01em;line-height:1.4}
+.ws-free-note[hidden]{display:none}
+.ws-free-soon{font-size:.85rem;font-weight:700;color:var(--mint)}
+</style>
+
+<style>
+/* ============================================================
+   Polish pass 2 — one spacing scale, clear type steps, balanced
+   cards (Impeccable) · editorial restraint, no new costume
+   (Taste) · motion stays 160–300ms ease-out, presses only
+   (Emil). Extends the refinement pass; changes no content.
+   ============================================================ */
+:root{
+  /* 8px cadence: every vertical rhythm below resolves to it */
+  --sp-1:8px; --sp-2:16px; --sp-3:24px; --sp-4:32px; --sp-5:48px; --sp-6:64px;
+}
+/* ---- Spacing: sections, titles, filters and card grids share
+        the same cadence instead of one-off values ---- */
+.wrap{padding-bottom:80px}
+.hero{padding:var(--sp-6) 0 var(--sp-5);gap:var(--sp-5)}
+section.block{margin-top:var(--sp-6)}
+.sec-head{padding-top:18px;margin-bottom:var(--sp-3)}
+.page-title{padding:var(--sp-5) 0 var(--sp-1)}
+.page-title p{margin-top:10px;line-height:1.7}
+.filters{margin:var(--sp-1) 0 var(--sp-3)}
+.list-count{margin:-4px 0 var(--sp-2)}
+.grid,.blog-grid,.series{gap:var(--sp-2)}
+.steps{gap:var(--sp-3)}
+.two-col,.note-grid{gap:var(--sp-2)}
+.ws-level-head{margin:var(--sp-5) 0 var(--sp-2);padding-top:var(--sp-2)}
+.ws-lang-switch{margin-top:var(--sp-4)}
+.ws-panel .page-title{padding-top:var(--sp-3)}
+.branch{margin-top:var(--sp-5)}
+.free-group{margin-top:var(--sp-4)}
+.discount-band,.free-band{margin-top:var(--sp-3);padding:var(--sp-3)}
+footer.site{margin-top:72px;padding-top:var(--sp-3)}
+/* ---- Type steps: display / section / card title / body /
+        caption read as one ladder on every tab ---- */
+.sec-head h2{font-size:1.5rem}
+.ws-level-head h2{font-size:1.4rem;letter-spacing:-.02em}
+.card .ko,.product-card h3{font-size:1.32rem}
+.ws-card .ws-ko{font-size:1.26rem}
+.blog-card h3{font-size:1.22rem}
+.card .desc,.blog-card p{font-size:.95rem;line-height:1.65}
+.ws-card .ws-meta,.card .rom,.blog-card .meta{font-size:.8rem}
+/* ---- Card balance: equal heights per row, footers pinned to
+        the card foot so grids read as one ruled table ---- */
+.card,.blog-card,.vol{height:100%}
+.card .go,.blog-card .go{margin-top:auto;padding-top:6px}
+.ws-card .ws-status{margin-top:2px}
+.ws-card .ws-free-soon{margin-top:-4px}
+/* ---- Buttons: one padding rhythm, one press depth ---- */
+.btn{padding:11px 22px}
+.vol .btn{padding:11px 16px}
+/* ---- Emil: the worksheet filter + panel swap joins the same
+        motion system — a 240ms ease-out fade, nothing more.
+        Tab/view entrances already run viewIn 260ms. ---- */
+.ws-panel:not([hidden]){animation:viewIn 240ms var(--ease-out)}
+.ws-free-note.intro-lang{animation:viewIn 240ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  .ws-panel:not([hidden]),.ws-free-note.intro-lang{animation-name:lbFade;animation-duration:120ms;transform:none}
+}
+@media(max-width:720px){
+  section.block{margin-top:var(--sp-5)}
+  .ws-level-head{margin-top:var(--sp-4)}
+  .hero{padding-top:40px}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7182667932870043" crossorigin="anonymous"></script>
 </head>
@@ -1764,6 +1835,11 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
   <div class="filters ws-lang-switch" id="ws-lang-switch" role="group" aria-label="Idioma de las hojas · Worksheet language">
     <button data-ws-lang="es" class="on" aria-pressed="true">Español (A1·A2)</button><button data-ws-lang="ko" aria-pressed="false">Coreano 한국어 (TOPIK 1·2)</button>
   </div>
+  <div class="ws-free-band">
+    <p class="intro-lang ko ws-free-note" lang="ko">모든 워크시트 무료</p>
+    <p class="intro-lang es ws-free-note" lang="es">Todas las hojas son gratuitas</p>
+    <p class="intro-lang en ws-free-note" lang="en">All worksheets are free</p>
+  </div>
   <div class="ws-panel" id="ws-panel-es">
   <div class="page-title"><h1>Hojas de gramática española · Spanish Grammar Worksheets</h1>
     <p lang="es">Hojas de práctica de gramática española explicadas en español e inglés: una o dos páginas imprimibles por tema, siguiendo el currículo del Instituto Cervantes. El nivel A1 está pensado para principiantes absolutos: si empiezas desde cero, sin saber nada de español, este es tu nivel. El nivel A2 continúa desde ahí, paso a paso.</p>
@@ -1784,6 +1860,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The alphabet and pronunciation</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1792,6 +1869,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Pronouns: tú and usted — informal and formal “you”</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1800,6 +1878,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The noun: gender and number</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1808,6 +1887,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Articles: el, la, un, una</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1816,6 +1896,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The adjective: agreement and position</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1824,6 +1905,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Possessives and demonstratives</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1832,6 +1914,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The verb ser: identity, origin and description</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1840,6 +1923,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Estar and hay: location and existence</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1848,6 +1932,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The regular present tense</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1856,6 +1941,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Irregular present I: stem-changing verbs</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1864,6 +1950,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Irregular present II: first-person and fully irregular verbs</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1872,6 +1959,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Reflexive verbs</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1880,6 +1968,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Me gusta: talking about likes with gustar</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1888,6 +1977,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Question words</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1896,6 +1986,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Numbers</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1904,6 +1995,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The time, the days and the months</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1912,6 +2004,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Prepositions and place</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1920,6 +2013,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Muy, mucho, poco: very, much and little</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1928,6 +2022,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Negation and connectors</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1936,6 +2031,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Tener que, hay que and ir a + infinitive: obligation and plans</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A1">
@@ -1944,6 +2040,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Review: the whole A1 level in one sheet</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
   </div>
@@ -1959,6 +2056,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The present perfect</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -1967,6 +2065,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The preterite: finished past actions</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -1975,6 +2074,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The imperfect: background and habits in the past</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -1983,6 +2083,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Indefinido vs. imperfecto: which past to use</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -1991,6 +2092,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The simple future</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -1999,6 +2101,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The simple conditional</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -2007,6 +2110,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The imperative: giving instructions</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -2015,6 +2119,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Comparatives and superlatives</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -2023,6 +2128,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Direct and indirect object pronouns</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="A2">
@@ -2031,6 +2137,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Estar + gerundio and seguir + gerundio: actions in progress</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
   </div>
@@ -2050,94 +2157,94 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
   </div>
   <div class="grid ws-grid" id="ws-grid-t1">
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">한글 입문</h3>
         <p class="ws-es" lang="es">Introducción al hangul, el alfabeto coreano</p>
         <p class="ws-en" lang="en">Introduction to Hangul, the Korean alphabet</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/01_hangul_intro.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/01_hangul_intro.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">이에요/예요·입니다</h3>
         <p class="ws-es" lang="es">«Ser»: -이에요/예요 y la forma formal -입니다</p>
         <p class="ws-en" lang="en">“To be”: -이에요/예요 and the formal -입니다</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/02_ieyo_yeyo_imnida.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/02_ieyo_yeyo_imnida.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">은/는 vs 이/가</h3>
         <p class="ws-es" lang="es">Partículas de tema y sujeto: 은/는 frente a 이/가</p>
         <p class="ws-en" lang="en">Topic vs. subject particles: 은/는 vs. 이/가</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/03_eun_neun_vs_i_ga.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/03_eun_neun_vs_i_ga.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">을/를·어순</h3>
         <p class="ws-es" lang="es">La partícula de objeto 을/를 y el orden de las palabras</p>
         <p class="ws-en" lang="en">The object particle 을/를 and word order</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/04_eul_reul_word_order.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/04_eul_reul_word_order.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">에 vs 에서</h3>
         <p class="ws-es" lang="es">에 frente a 에서: dónde está algo y dónde ocurre la acción</p>
         <p class="ws-en" lang="en">에 vs. 에서: where something is vs. where an action happens</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/05_e_vs_eseo.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/05_e_vs_eseo.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">도·하고·와/과·의·만</h3>
         <p class="ws-es" lang="es">Más partículas: 도, 하고, 와/과, 의 y 만</p>
         <p class="ws-en" lang="en">More particles: 도, 하고, 와/과, 의 and 만</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/06_do_hago_wa_ui_man.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/06_do_hago_wa_ui_man.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">(으)로·부터~까지</h3>
         <p class="ws-es" lang="es">(으)로 (medio y dirección) y 부터~까지 (desde… hasta…)</p>
         <p class="ws-en" lang="en">(으)로 (means and direction) and 부터~까지 (from… to…)</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/07_euro_buteo_kkaji.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/07_euro_buteo_kkaji.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">있어요/없어요+위치</h3>
         <p class="ws-es" lang="es">있어요/없어요: existencia, posesión y palabras de posición</p>
         <p class="ws-en" lang="en">있어요/없어요: existence, possession and position words</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/08_isseoyo_eopseoyo_location.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/08_isseoyo_eopseoyo_location.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">현재 -아/어요</h3>
         <p class="ws-es" lang="es">El presente: -아/어요</p>
         <p class="ws-en" lang="en">The present tense: -아/어요</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/09_present_ayo_eoyo.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/09_present_ayo_eoyo.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
-        <div><span class="badge b-type">TOPIK 1</span></div>
+        <div><span class="badge b-type">TOPIK 1</span> <span class="badge b-free">무료 · Gratis · Free</span></div>
         <h3 class="ws-ko" lang="ko">과거 -았/었어요</h3>
         <p class="ws-es" lang="es">El pasado: -았/었어요</p>
         <p class="ws-en" lang="en">The past tense: -았/었어요</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">PDF disponible · PDF available</p>
-        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/10_past_at_eot_eoyo.pdf" download>Descargar PDF · Download PDF</a>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/10_past_at_eot_eoyo.pdf" download>무료 다운로드 · Descargar gratis · Free download</a>
       </article>
       <article class="card ws-card" data-ws-level="T1">
         <div><span class="badge b-type">TOPIK 1</span></div>
@@ -2146,6 +2253,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The future: -(으)ㄹ 거예요</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2155,6 +2263,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Negation: 안, 못 and -지 않아요</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2164,6 +2273,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Question words: what, who, when, where…</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2173,6 +2283,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Sino-Korean numbers: 일, 이, 삼…</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2182,6 +2293,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Native Korean numbers: 하나, 둘… and counting units</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2191,6 +2303,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Time, days of the week, dates and money</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2200,6 +2313,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Wanting to do something: -고 싶다</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2209,6 +2323,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Polite requests: -(으)세요 and -아/어 주세요</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2218,6 +2333,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Linking clauses: -고, -지만 and -아/어서</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2227,6 +2343,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Going to do something: -(으)러 가다 · Being able to: -(으)ㄹ 수 있다</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T1">
@@ -2236,6 +2353,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Adjectives and the honorific -(으)시-</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
   </div>
@@ -2252,6 +2370,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Reported speech: saying what someone else said</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2261,6 +2380,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The passive voice</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2270,6 +2390,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">The causative: making someone do something</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2279,6 +2400,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Reason and cause</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2288,6 +2410,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Contrast and concession</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2297,6 +2420,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Time and sequence</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2306,6 +2430,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Condition and hypothesis</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2315,6 +2440,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Purpose and intention</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2324,6 +2450,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Guessing and possibility</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2333,6 +2460,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Obligation, advice and permission</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2342,6 +2470,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Experience, change and state</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2351,6 +2480,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Degree and comparison</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2360,6 +2490,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Listing and addition</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2369,6 +2500,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Background and context</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2378,6 +2510,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Emphasis and formality</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2387,6 +2520,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Formal sentence endings and written style</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2396,6 +2530,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Discourse markers</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2405,6 +2540,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Honorifics in depth</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2414,6 +2550,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Quotations and news-report style</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2423,6 +2560,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Numbers, units and charts</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2432,6 +2570,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Pronunciation and sound changes</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
       <article class="card ws-card" data-ws-level="T2">
@@ -2441,6 +2580,7 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <p class="ws-en" lang="en">Grammar pairs that are easy to mix up</p>
         <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
         <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <p class="ws-free-soon">무료 공개 예정 · Gratis pronto · Free soon</p>
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
   </div>
