@@ -912,6 +912,9 @@ section.block{margin-top:52px}
 .card .go{color:var(--tang)}
 .insta-link{border-top:1px solid var(--line);color:var(--muted);font-weight:500}
 .insta-link:hover{color:var(--ink)}
+.page-link{font-weight:700;font-family:"IBM Plex Sans KR",sans-serif;font-size:.92rem;text-decoration:none;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.page-link:hover{color:var(--ink);text-decoration:underline}
+.page-link:focus-visible{outline:3px solid var(--tang);outline-offset:3px;border-radius:4px}
 .steps{gap:28px}
 .step{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:16px 0 0}
 .step .num{background:none!important;color:var(--tang);width:auto;height:auto;border-radius:0;display:block;
@@ -2699,9 +2702,9 @@ function detectLang(){
 }
 var LANG=detectLang();
 var STR={
-ko:{docTitle:"솔이 · 귤이 | Coreanohablante — 한국어·스페인어 공부",go:"표현 보기 + 문제 5개 →",insta:"인스타 원본 보기 ↗",instaAria:"인스타그램 원본 보기",reel:"릴스",carousel:"캐러셀",special:"특집",reelLive:"릴스 공개",count:"{n}개 표현 · 캐러셀 {c}개 · 릴스 {r}개",empty:"이 조건의 표현은 아직 없어요. 다른 레벨을 골라 보세요.",quizRight:"정답이에요! ¡Muy bien!",quizWrong:"아쉬워요. 정답을 확인하고 한 번 더 읽어보세요.",quizTitle:"문제 5개",quizIntro:"답을 눌러서 바로 확인해 보세요.",qKoEs:"«{ko}»와 같은 뜻의 스페인어는?",qEsKo:"«{es}»를 한국어로 하면?",qRom:"«{ko}»의 로마자 음차는?",qWhen:"이 상황에서 쓰는 표현은? — {when}",qPair:"바르게 짝지어진 것은?",quizScore:"{n} / 5 맞혔어요",quizDone:"5개 다 맞혔어요! ¡Muy bien!",amazonToast:"아직 출시 전이에요. 출시되면 이 페이지에서 구매 링크를 알려드릴게요.",color:"색상",exTitle:"예문으로 익혀요",exSub:"Ejemplos · 상황별 대화",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"글 읽기 →"},
-es:{docTitle:"Soli · Gyuli | Coreanohablante — Coreano y español",go:"Ver expresión + 5 preguntas →",insta:"Ver original en Instagram ↗",instaAria:"ver original en Instagram",reel:"Reel",carousel:"Carrusel",special:"Especial",reelLive:"Reel publicado",count:"{n} expresiones · {c} carruseles · {r} reels",empty:"Todavía no hay expresiones con este filtro. Prueba otro nivel.",quizRight:"¡Correcto! ¡Muy bien!",quizWrong:"Casi. Mira la respuesta correcta y vuelve a leerlo.",quizTitle:"5 preguntas",quizIntro:"Toca una respuesta para comprobarla al instante.",qKoEs:"¿Cómo se dice «{ko}» en español?",qEsKo:"¿Cómo se dice «{es}» en coreano?",qRom:"¿Cuál es la romanización de «{ko}»?",qWhen:"¿Qué expresión se usa en esta situación? — {when}",qPair:"¿Qué pareja es correcta?",quizScore:"{n} / 5 correctas",quizDone:"¡Las 5 correctas! ¡Muy bien!",amazonToast:"Todavía no ha salido. Cuando se publique, el enlace de compra estará en esta página.",color:"Color",exTitle:"Ejemplos en contexto",exSub:"예문 · 상황별 대화",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"Leer el artículo →"},
-en:{docTitle:"Soli · Gyuli | Coreanohablante — Korean & Spanish",go:"View expression + 5 questions →",insta:"View original on Instagram ↗",instaAria:"view original on Instagram",reel:"Reel",carousel:"Carousel",special:"Special",reelLive:"Reel published",count:"{n} expressions · {c} carousels · {r} reels",empty:"No expressions match this filter yet. Try another level.",quizRight:"Correct! ¡Muy bien!",quizWrong:"Not quite. Check the correct answer and read it once more.",quizTitle:"5 questions",quizIntro:"Tap an answer to check it right away.",qKoEs:"How do you say «{ko}» in Spanish?",qEsKo:"How do you say «{es}» in Korean?",qRom:"What is the romanization of «{ko}»?",qWhen:"Which expression fits this situation? — {when}",qPair:"Which pair is correct?",quizScore:"{n} / 5 correct",quizDone:"All 5 correct! ¡Muy bien!",amazonToast:"Not out yet. When it launches, the purchase link will be on this page.",color:"Color",exTitle:"Examples in context",exSub:"Ejemplos · 예문",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"Read the article →"}
+ko:{docTitle:"솔이 · 귤이 | Coreanohablante — 한국어·스페인어 공부",go:"표현 보기 + 문제 5개 →",insta:"인스타 원본 보기 ↗",instaAria:"인스타그램 원본 보기",reel:"릴스",carousel:"캐러셀",special:"특집",reelLive:"릴스 공개",count:"{n}개 표현 · 캐러셀 {c}개 · 릴스 {r}개",empty:"이 조건의 표현은 아직 없어요. 다른 레벨을 골라 보세요.",quizRight:"정답이에요! ¡Muy bien!",quizWrong:"아쉬워요. 정답을 확인하고 한 번 더 읽어보세요.",quizTitle:"문제 5개",quizIntro:"답을 눌러서 바로 확인해 보세요.",qKoEs:"«{ko}»와 같은 뜻의 스페인어는?",qEsKo:"«{es}»를 한국어로 하면?",qRom:"«{ko}»의 로마자 음차는?",qWhen:"이 상황에서 쓰는 표현은? — {when}",qPair:"바르게 짝지어진 것은?",quizScore:"{n} / 5 맞혔어요",quizDone:"5개 다 맞혔어요! ¡Muy bien!",amazonToast:"아직 출시 전이에요. 출시되면 이 페이지에서 구매 링크를 알려드릴게요.",color:"색상",exTitle:"예문으로 익혀요",exSub:"Ejemplos · 상황별 대화",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"글 읽기 →",pageLink:"개별 페이지로 보기 ↗"},
+es:{docTitle:"Soli · Gyuli | Coreanohablante — Coreano y español",go:"Ver expresión + 5 preguntas →",insta:"Ver original en Instagram ↗",instaAria:"ver original en Instagram",reel:"Reel",carousel:"Carrusel",special:"Especial",reelLive:"Reel publicado",count:"{n} expresiones · {c} carruseles · {r} reels",empty:"Todavía no hay expresiones con este filtro. Prueba otro nivel.",quizRight:"¡Correcto! ¡Muy bien!",quizWrong:"Casi. Mira la respuesta correcta y vuelve a leerlo.",quizTitle:"5 preguntas",quizIntro:"Toca una respuesta para comprobarla al instante.",qKoEs:"¿Cómo se dice «{ko}» en español?",qEsKo:"¿Cómo se dice «{es}» en coreano?",qRom:"¿Cuál es la romanización de «{ko}»?",qWhen:"¿Qué expresión se usa en esta situación? — {when}",qPair:"¿Qué pareja es correcta?",quizScore:"{n} / 5 correctas",quizDone:"¡Las 5 correctas! ¡Muy bien!",amazonToast:"Todavía no ha salido. Cuando se publique, el enlace de compra estará en esta página.",color:"Color",exTitle:"Ejemplos en contexto",exSub:"예문 · 상황별 대화",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"Leer el artículo →",pageLink:"Ver página ↗"},
+en:{docTitle:"Soli · Gyuli | Coreanohablante — Korean & Spanish",go:"View expression + 5 questions →",insta:"View original on Instagram ↗",instaAria:"view original on Instagram",reel:"Reel",carousel:"Carousel",special:"Special",reelLive:"Reel published",count:"{n} expressions · {c} carousels · {r} reels",empty:"No expressions match this filter yet. Try another level.",quizRight:"Correct! ¡Muy bien!",quizWrong:"Not quite. Check the correct answer and read it once more.",quizTitle:"5 questions",quizIntro:"Tap an answer to check it right away.",qKoEs:"How do you say «{ko}» in Spanish?",qEsKo:"How do you say «{es}» in Korean?",qRom:"What is the romanization of «{ko}»?",qWhen:"Which expression fits this situation? — {when}",qPair:"Which pair is correct?",quizScore:"{n} / 5 correct",quizDone:"All 5 correct! ¡Muy bien!",amazonToast:"Not out yet. When it launches, the purchase link will be on this page.",color:"Color",exTitle:"Examples in context",exSub:"Ejemplos · 예문",noteKo:"스페인어 문법, 한국어로",noteEs:"Gramática coreana, en español",blogGo:"Read the article →",pageLink:"View page ↗"}
 };
 function t(k){return (STR[LANG]&&STR[LANG][k])||STR.ko[k]||k}
 var HERO_HTML={
@@ -4335,11 +4338,12 @@ function postVersion(p,lang){
 }
 function blogCardHTML(p){
  var v=postVersion(p,LANG),ko=LANG==="ko";
- return '<button class="blog-card" data-post="'+esc(p.id)+'"><span class="meta">'+esc(postMeta(p,LANG))+'</span>'
+ return '<article class="blog-card"><button class="card-main" data-post="'+esc(p.id)+'"><span class="meta">'+esc(postMeta(p,LANG))+'</span>'
   +'<h3'+(ko?'':' lang="'+LANG+'"')+'>'+esc(v.title)+'</h3>'
   +'<span class="es-sub" lang="'+(ko?"es":"ko")+'">'+esc(v.sub)+'</span>'
   +'<p'+(ko?'':' lang="'+LANG+'"')+'>'+esc(v.desc)+'</p>'
-  +'<span class="go">'+esc(t("blogGo"))+'</span></button>';
+  +'<span class="go">'+esc(t("blogGo"))+'</span></button>'
+  +'<a class="page-link" href="/blog/'+esc(p.id)+'/" aria-label="'+esc(v.title+" — "+t("pageLink"))+'">'+esc(t("pageLink"))+'</a></article>';
 }
 function renderBlog(){
  document.getElementById("home-blog").innerHTML=POSTS.slice(0,3).map(blogCardHTML).join("");
@@ -4393,6 +4397,7 @@ function cardHTML(e,i){
  +'<span class="tag-row">'+tagChips(exprTags(e,i).slice(0,4))+'</span>'
  +'<span class="go">'+esc(t("go"))+'</span></button>'
  +(e.url?'<a class="insta-link" href="'+esc(e.url)+'" target="_blank" rel="noopener" aria-label="'+esc(e.ko+" "+t("instaAria"))+'">'+esc(t("insta"))+'</a>':'')
+ +'<a class="page-link" href="/expresiones/'+EXPR_SLUGS[i]+'/" aria-label="'+esc(e.ko+" — "+t("pageLink"))+'">'+esc(t("pageLink"))+'</a>'
  +'</article>';
 }
 var filterLevel="all",filterType="all";
