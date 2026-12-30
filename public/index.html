@@ -1209,6 +1209,9 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
 .ws-card .ws-pdf[disabled]{opacity:.55;cursor:not-allowed}
 .ws-card .ws-pdf[disabled]:hover{border-color:var(--line);color:var(--ink)}
 #view-shop .page-title{padding-bottom:0}
+.ws-lang-switch{margin-top:30px;margin-bottom:0}
+.ws-panel[hidden]{display:none!important}
+.ws-panel .page-title{padding-top:22px}
 @media(max-width:720px){.ws-level-head{margin-top:28px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7182667932870043" crossorigin="anonymous"></script>
@@ -1758,13 +1761,17 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
 
 <!-- ============ WORKSHEETS ============ -->
 <section class="view" id="view-worksheets">
+  <div class="filters ws-lang-switch" id="ws-lang-switch" role="group" aria-label="Idioma de las hojas · Worksheet language">
+    <button data-ws-lang="es" class="on" aria-pressed="true">Español (A1·A2)</button><button data-ws-lang="ko" aria-pressed="false">Coreano 한국어 (TOPIK 1·2)</button>
+  </div>
+  <div class="ws-panel" id="ws-panel-es">
   <div class="page-title"><h1>Hojas de gramática española · Spanish Grammar Worksheets</h1>
     <p lang="es">Hojas de práctica de gramática española explicadas en español e inglés: una o dos páginas imprimibles por tema, siguiendo el currículo del Instituto Cervantes. El nivel A1 está pensado para principiantes absolutos: si empiezas desde cero, sin saber nada de español, este es tu nivel. El nivel A2 continúa desde ahí, paso a paso.</p>
     <p lang="en" style="margin-top:8px">Spanish grammar practice sheets explained in Spanish and English: one or two printable pages per topic, following the Instituto Cervantes curriculum. Level A1 is designed for absolute beginners: if you are starting from zero, with no Spanish at all, this is your level. Level A2 continues from there, step by step.</p></div>
-  <div class="filters" id="ws-filters" role="group" aria-label="Worksheet level · Nivel · Level">
+  <div class="filters ws-filters" id="ws-filters" role="group" aria-label="Worksheet level · Nivel · Level">
     <button data-ws="all" class="on">Todos · All</button><button data-ws="A1">Nivel A1 · Level A1</button><button data-ws="A2">Nivel A2 · Level A2</button>
   </div>
-  <p class="list-count" id="ws-count" aria-live="polite"></p>
+  <p class="list-count ws-count" id="ws-count" aria-live="polite"></p>
   <div class="ws-level-head" data-ws-head="A1">
     <h2>Nivel A1 · Level A1</h2>
     <p lang="es">Para empezar desde cero absoluto: el alfabeto, los primeros verbos y las frases de cada día.</p>
@@ -2027,6 +2034,417 @@ nav.main button{transition:color 160ms var(--ease-out),text-decoration-color 160
         <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
       </article>
   </div>
+  </div><!-- /ws-panel-es -->
+  <div class="ws-panel" id="ws-panel-ko" hidden>
+  <div class="page-title"><h1>Hojas de gramática coreana · Korean Grammar Worksheets</h1>
+    <p lang="es">Hojas de práctica de gramática coreana explicadas en español e inglés, para hispanohablantes y angloparlantes que aprenden coreano: una o dos páginas imprimibles por tema, organizadas por los niveles TOPIK 1 y TOPIK 2. El TOPIK 1 empieza desde el hangul, el alfabeto coreano, y avanza paso a paso.</p>
+    <p lang="en" style="margin-top:8px">Korean grammar practice sheets explained in Spanish and English, for Spanish and English speakers learning Korean: one or two printable pages per topic, organized by the TOPIK 1 and TOPIK 2 levels. TOPIK 1 starts from Hangul, the Korean alphabet, and builds up step by step.</p></div>
+  <div class="filters ws-filters" id="ws-ko-filters" role="group" aria-label="Nivel TOPIK · TOPIK level">
+    <button data-ws="all" class="on">Todos · All</button><button data-ws="T1">TOPIK 1</button><button data-ws="T2">TOPIK 2</button>
+  </div>
+  <p class="list-count ws-count" id="ws-ko-count" aria-live="polite"></p>
+  <div class="ws-level-head" data-ws-head="T1">
+    <h2>TOPIK 1</h2>
+    <p lang="es">El primer nivel del TOPIK: el alfabeto, las partículas básicas y los tiempos presente, pasado y futuro.</p>
+    <p lang="en">The first TOPIK level: the alphabet, the basic particles and the present, past and future tenses.</p>
+  </div>
+  <div class="grid ws-grid" id="ws-grid-t1">
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">한글 입문</h3>
+        <p class="ws-es" lang="es">Introducción al hangul, el alfabeto coreano</p>
+        <p class="ws-en" lang="en">Introduction to Hangul, the Korean alphabet</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/01_hangul_intro.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">이에요/예요·입니다</h3>
+        <p class="ws-es" lang="es">«Ser»: -이에요/예요 y la forma formal -입니다</p>
+        <p class="ws-en" lang="en">“To be”: -이에요/예요 and the formal -입니다</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/02_ieyo_yeyo_imnida.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">은/는 vs 이/가</h3>
+        <p class="ws-es" lang="es">Partículas de tema y sujeto: 은/는 frente a 이/가</p>
+        <p class="ws-en" lang="en">Topic vs. subject particles: 은/는 vs. 이/가</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/03_eun_neun_vs_i_ga.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">을/를·어순</h3>
+        <p class="ws-es" lang="es">La partícula de objeto 을/를 y el orden de las palabras</p>
+        <p class="ws-en" lang="en">The object particle 을/를 and word order</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/04_eul_reul_word_order.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">에 vs 에서</h3>
+        <p class="ws-es" lang="es">에 frente a 에서: dónde está algo y dónde ocurre la acción</p>
+        <p class="ws-en" lang="en">에 vs. 에서: where something is vs. where an action happens</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/05_e_vs_eseo.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">도·하고·와/과·의·만</h3>
+        <p class="ws-es" lang="es">Más partículas: 도, 하고, 와/과, 의 y 만</p>
+        <p class="ws-en" lang="en">More particles: 도, 하고, 와/과, 의 and 만</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/06_do_hago_wa_ui_man.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">(으)로·부터~까지</h3>
+        <p class="ws-es" lang="es">(으)로 (medio y dirección) y 부터~까지 (desde… hasta…)</p>
+        <p class="ws-en" lang="en">(으)로 (means and direction) and 부터~까지 (from… to…)</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/07_euro_buteo_kkaji.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">있어요/없어요+위치</h3>
+        <p class="ws-es" lang="es">있어요/없어요: existencia, posesión y palabras de posición</p>
+        <p class="ws-en" lang="en">있어요/없어요: existence, possession and position words</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/08_isseoyo_eopseoyo_location.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">현재 -아/어요</h3>
+        <p class="ws-es" lang="es">El presente: -아/어요</p>
+        <p class="ws-en" lang="en">The present tense: -아/어요</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/09_present_ayo_eoyo.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">과거 -았/었어요</h3>
+        <p class="ws-es" lang="es">El pasado: -았/었어요</p>
+        <p class="ws-en" lang="en">The past tense: -았/었어요</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">PDF disponible · PDF available</p>
+        <a class="btn btn-primary ws-pdf" href="/worksheets/topik1/10_past_at_eot_eoyo.pdf" download>Descargar PDF · Download PDF</a>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">미래 -(으)ㄹ 거예요</h3>
+        <p class="ws-es" lang="es">El futuro: -(으)ㄹ 거예요</p>
+        <p class="ws-en" lang="en">The future: -(으)ㄹ 거예요</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">부정 안·못·-지 않아요</h3>
+        <p class="ws-es" lang="es">La negación: 안, 못 y -지 않아요</p>
+        <p class="ws-en" lang="en">Negation: 안, 못 and -지 않아요</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">의문사</h3>
+        <p class="ws-es" lang="es">Palabras interrogativas: qué, quién, cuándo, dónde…</p>
+        <p class="ws-en" lang="en">Question words: what, who, when, where…</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">숫자(한자어)</h3>
+        <p class="ws-es" lang="es">Números sino-coreanos: 일, 이, 삼…</p>
+        <p class="ws-en" lang="en">Sino-Korean numbers: 일, 이, 삼…</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">숫자(고유어)+단위명사</h3>
+        <p class="ws-es" lang="es">Números coreanos nativos: 하나, 둘… y las palabras para contar</p>
+        <p class="ws-en" lang="en">Native Korean numbers: 하나, 둘… and counting units</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">시간·요일·날짜·돈</h3>
+        <p class="ws-es" lang="es">La hora, los días de la semana, las fechas y el dinero</p>
+        <p class="ws-en" lang="en">Time, days of the week, dates and money</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">-고 싶다</h3>
+        <p class="ws-es" lang="es">Querer hacer algo: -고 싶다</p>
+        <p class="ws-en" lang="en">Wanting to do something: -고 싶다</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">-(으)세요·-아/어 주세요</h3>
+        <p class="ws-es" lang="es">Peticiones corteses: -(으)세요 y -아/어 주세요</p>
+        <p class="ws-en" lang="en">Polite requests: -(으)세요 and -아/어 주세요</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">-고·-지만·-아/어서</h3>
+        <p class="ws-es" lang="es">Conectar frases: -고, -지만 y -아/어서</p>
+        <p class="ws-en" lang="en">Linking clauses: -고, -지만 and -아/어서</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">-(으)러 가다·-(으)ㄹ 수 있다</h3>
+        <p class="ws-es" lang="es">Ir a hacer algo: -(으)러 가다 · Poder hacer algo: -(으)ㄹ 수 있다</p>
+        <p class="ws-en" lang="en">Going to do something: -(으)러 가다 · Being able to: -(으)ㄹ 수 있다</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T1">
+        <div><span class="badge b-type">TOPIK 1</span></div>
+        <h3 class="ws-ko" lang="ko">형용사+높임 -시-</h3>
+        <p class="ws-es" lang="es">Los adjetivos y el honorífico -(으)시-</p>
+        <p class="ws-en" lang="en">Adjectives and the honorific -(으)시-</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+  </div>
+  <div class="ws-level-head" data-ws-head="T2">
+    <h2>TOPIK 2</h2>
+    <p lang="es">El segundo nivel del TOPIK: voz pasiva y causativa, estilo indirecto, honoríficos y conectores avanzados.</p>
+    <p lang="en">The second TOPIK level: passive and causative forms, reported speech, honorifics and advanced connectors.</p>
+  </div>
+  <div class="grid ws-grid" id="ws-grid-t2">
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">간접화법</h3>
+        <p class="ws-es" lang="es">El estilo indirecto: contar lo que dijo otra persona</p>
+        <p class="ws-en" lang="en">Reported speech: saying what someone else said</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">피동</h3>
+        <p class="ws-es" lang="es">La voz pasiva</p>
+        <p class="ws-en" lang="en">The passive voice</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">사동</h3>
+        <p class="ws-es" lang="es">La voz causativa: hacer que alguien haga algo</p>
+        <p class="ws-en" lang="en">The causative: making someone do something</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">이유와 원인</h3>
+        <p class="ws-es" lang="es">Razón y causa</p>
+        <p class="ws-en" lang="en">Reason and cause</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">대조와 양보</h3>
+        <p class="ws-es" lang="es">Contraste y concesión</p>
+        <p class="ws-en" lang="en">Contrast and concession</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">시간과 순서</h3>
+        <p class="ws-es" lang="es">Tiempo y orden de los hechos</p>
+        <p class="ws-en" lang="en">Time and sequence</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">조건과 가정</h3>
+        <p class="ws-es" lang="es">Condición e hipótesis</p>
+        <p class="ws-en" lang="en">Condition and hypothesis</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">목적과 의도</h3>
+        <p class="ws-es" lang="es">Propósito e intención</p>
+        <p class="ws-en" lang="en">Purpose and intention</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">추측과 가능성</h3>
+        <p class="ws-es" lang="es">Suposición y posibilidad</p>
+        <p class="ws-en" lang="en">Guessing and possibility</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">의무·조언·허가</h3>
+        <p class="ws-es" lang="es">Obligación, consejo y permiso</p>
+        <p class="ws-en" lang="en">Obligation, advice and permission</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">경험·변화·상태</h3>
+        <p class="ws-es" lang="es">Experiencia, cambio y estado</p>
+        <p class="ws-en" lang="en">Experience, change and state</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">정도와 비교</h3>
+        <p class="ws-es" lang="es">Grado y comparación</p>
+        <p class="ws-en" lang="en">Degree and comparison</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">나열과 추가</h3>
+        <p class="ws-es" lang="es">Enumeración y adición</p>
+        <p class="ws-en" lang="en">Listing and addition</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">배경과 맥락</h3>
+        <p class="ws-es" lang="es">Fondo y contexto al hablar</p>
+        <p class="ws-en" lang="en">Background and context</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">강조와 격식</h3>
+        <p class="ws-es" lang="es">Énfasis y formalidad</p>
+        <p class="ws-en" lang="en">Emphasis and formality</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">격식 종결·문어체</h3>
+        <p class="ws-es" lang="es">Terminaciones formales y estilo escrito</p>
+        <p class="ws-en" lang="en">Formal sentence endings and written style</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">담화 표지</h3>
+        <p class="ws-es" lang="es">Marcadores del discurso</p>
+        <p class="ws-en" lang="en">Discourse markers</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">높임법 확장</h3>
+        <p class="ws-es" lang="es">Honoríficos avanzados</p>
+        <p class="ws-en" lang="en">Honorifics in depth</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">인용과 보도 문체</h3>
+        <p class="ws-es" lang="es">Citas y estilo periodístico</p>
+        <p class="ws-en" lang="en">Quotations and news-report style</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">숫자·단위·그래프</h3>
+        <p class="ws-es" lang="es">Números, unidades y gráficos</p>
+        <p class="ws-en" lang="en">Numbers, units and charts</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">발음과 음운 변동</h3>
+        <p class="ws-es" lang="es">Pronunciación y cambios de sonido</p>
+        <p class="ws-en" lang="en">Pronunciation and sound changes</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+      <article class="card ws-card" data-ws-level="T2">
+        <div><span class="badge b-type">TOPIK 2</span></div>
+        <h3 class="ws-ko" lang="ko">헷갈리는 문법 짝</h3>
+        <p class="ws-es" lang="es">Parejas gramaticales que se confunden</p>
+        <p class="ws-en" lang="en">Grammar pairs that are easy to mix up</p>
+        <p class="ws-meta">Hoja de práctica · Practice sheet · A4</p>
+        <p class="ws-status">준비 중 · Próximamente · Coming soon</p>
+        <button class="btn btn-ghost ws-pdf" type="button" disabled aria-disabled="true" data-ws-pdf="">PDF · Próximamente · Coming soon</button>
+      </article>
+  </div>
+  </div><!-- /ws-panel-ko -->
 </section>
 
 
@@ -4128,26 +4546,39 @@ document.querySelectorAll("#shop-filters button").forEach(function(b){
  });
 });
 applyShopFilter("all");
-/* ===== Worksheet level filter (문법 워크시트) ===== */
-function applyWsFilter(level){
+/* ===== Worksheet language switch + level filters (문법 워크시트) ===== */
+function applyWsFilter(panel,level){
  var n=0;
- document.querySelectorAll(".ws-card").forEach(function(c){
+ panel.querySelectorAll(".ws-card").forEach(function(c){
   var show=level==="all"||c.getAttribute("data-ws-level")===level;
   c.style.display=show?"":"none";if(show)n++;
  });
- document.querySelectorAll("[data-ws-head]").forEach(function(h){
+ panel.querySelectorAll("[data-ws-head]").forEach(function(h){
   h.style.display=(level==="all"||h.getAttribute("data-ws-head")===level)?"":"none";
  });
- var cnt=document.getElementById("ws-count");
+ var cnt=panel.querySelector(".ws-count");
  if(cnt)cnt.textContent=n+" temas · topics";
 }
-document.querySelectorAll("#ws-filters button").forEach(function(b){
+document.querySelectorAll(".ws-panel").forEach(function(panel){
+ var btns=panel.querySelectorAll(".ws-filters button");
+ btns.forEach(function(b){
+  b.addEventListener("click",function(){
+   btns.forEach(function(x){x.classList.remove("on")});
+   b.classList.add("on");applyWsFilter(panel,b.getAttribute("data-ws"));
+  });
+ });
+ applyWsFilter(panel,"all");
+});
+var wsPanels={es:document.getElementById("ws-panel-es"),ko:document.getElementById("ws-panel-ko")};
+document.querySelectorAll("#ws-lang-switch button").forEach(function(b){
  b.addEventListener("click",function(){
-  document.querySelectorAll("#ws-filters button").forEach(function(x){x.classList.remove("on")});
-  b.classList.add("on");applyWsFilter(b.getAttribute("data-ws"));
+  var l=b.getAttribute("data-ws-lang");
+  document.querySelectorAll("#ws-lang-switch button").forEach(function(x){
+   var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false");
+  });
+  Object.keys(wsPanels).forEach(function(k){if(wsPanels[k])wsPanels[k].hidden=(k!==l)});
  });
 });
-applyWsFilter("all");
 captureStatic();renderCards();applyLang(LANG,false);if(!routeFromHash())goFreeAnchor(true);
 </script>
 </body>
